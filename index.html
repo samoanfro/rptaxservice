@@ -4,6 +4,7 @@
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9C9VT2N5ZT"></script>
 <script>
+  document.documentElement.classList.add('js');
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
@@ -139,7 +140,8 @@
       "sameAs": [
         "https://www.facebook.com/rptaxservice2",
         "https://www.yelp.com/biz/rp-tax-service-honolulu",
-        "https://www.linkedin.com/company/rp-tax-service"
+        "https://www.linkedin.com/company/rp-tax-service",
+        "https://www.youtube.com/@RPTaxServices"
       ]
     },
     {
@@ -258,7 +260,7 @@ nav.elevated { box-shadow:var(--shadow-md); }
 }
 .nav-links a {
   display:flex; align-items:center;
-  padding:0 10px;
+  padding:0 8px;
   font-size:13px; color:var(--text-body);
   text-decoration:none; font-weight:400;
   border-bottom:2px solid transparent;
@@ -662,6 +664,51 @@ section { padding:96px 0; }
 .review-author-name { font-size:15px; font-weight:500; color:var(--navy); }
 .review-author-date { font-size:11px; color:var(--text-muted); margin-top:1px; }
 .review-text { font-size:15px; color:var(--text-body); line-height:1.65; font-style:italic; }
+.videos-section { background:#fff; border-top:1px solid var(--border-sub); }
+.videos-layout { display:grid; grid-template-columns:minmax(260px,0.82fr) minmax(0,1.18fr); gap:48px; align-items:center; }
+.videos-copy .section-body { max-width:46ch; margin-bottom:0; }
+.videos-copy .section-body a { color:var(--teal-dark); font-weight:600; text-decoration:none; }
+.videos-copy .section-body a:hover { text-decoration:underline; }
+.videos-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:22px; }
+.videos-note { font-size:14px; color:var(--text-muted); line-height:1.6; margin-top:16px; max-width:52ch; }
+.btn-outline-navy {
+  background:transparent; color:var(--navy);
+  padding:13px 28px; border:1px solid rgba(28,48,80,0.28);
+  border-radius:4px; font-family:'Source Sans 3',sans-serif;
+  font-size:13px; font-weight:500; letter-spacing:0.05em;
+  text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+  transition:all 0.3s;
+}
+.btn-outline-navy:hover { border-color:var(--teal); color:var(--teal-dark); }
+.yt-wrap {
+  position:relative; width:100%; aspect-ratio:16/9;
+  background:var(--navy); border-radius:10px; overflow:hidden;
+  box-shadow:var(--shadow-md); border:1px solid rgba(28,48,80,0.12);
+}
+.yt-wrap iframe { position:absolute; inset:0; width:100%; height:100%; border:0; background:var(--navy); }
+.yt-poster {
+  display:none; position:absolute; inset:0; width:100%; height:100%;
+  border:0; cursor:pointer; padding:24px;
+  flex-direction:column; align-items:center; justify-content:center; gap:14px;
+  color:#fff; text-align:center;
+  background:linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 52%, var(--teal-deeper) 100%);
+}
+.js .yt-poster { display:flex; }
+.js .yt-wrap.is-loaded .yt-poster { display:none; }
+.yt-poster:focus-visible { outline:3px solid var(--teal-light); outline-offset:-8px; }
+.yt-play {
+  width:68px; height:68px; border-radius:50%; background:var(--teal);
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 8px 24px rgba(0,0,0,0.28);
+}
+.yt-poster strong { font-family:'Libre Baskerville',serif; font-weight:400; font-size:clamp(20px,2.4vw,26px); line-height:1.25; }
+.yt-poster span { font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:rgba(255,255,255,0.72); }
+html:not(.js) .yt-wrap[data-yt-playlist] { display:none; }
+@media (max-width:800px) {
+  .videos-layout { grid-template-columns:1fr; gap:28px; }
+  .videos-actions { flex-direction:column; align-items:stretch; }
+  .videos-actions a { justify-content:center; }
+}
 .faq-section { background:#fff; border-top:1px solid var(--border-sub); }
 .faq-layout { display:grid; grid-template-columns:280px 1fr; gap:64px; margin-top:52px; }
 .faq-sidebar { position:sticky; top:84px; align-self:start; }
@@ -786,11 +833,11 @@ footer { background:var(--navy); color:rgba(255,255,255,0.55); border-top:1px so
 .team-info p { font-size:14px; color:var(--text-body); line-height:1.65; margin-bottom:12px; }
 .team-creds { display:flex; flex-wrap:wrap; gap:6px; }
 .team-cred-tag { font-size:10px; letter-spacing:0.06em; text-transform:uppercase; color:var(--teal-dark); background:var(--teal-pale); border:1px solid var(--border); padding:3px 10px; border-radius:12px; font-weight:600; }
-@media(max-width:768px){
+@media(max-width:1240px){
 .nav-links { display:none; }
-.hamburger { display:flex; align-items:center; }
+.hamburger { display:flex; align-items:center; position:relative; z-index:210; }
 .nav-inner { height:70px; }
-.nav-links.open { display:flex; flex-direction:column; position:fixed; inset:0; background:#fff; z-index:200; align-items:center; justify-content:center; gap:28px; padding:32px; }
+.nav-links.open { display:flex; flex-direction:column; position:fixed; inset:0; background:#fff; z-index:200; align-items:center; justify-content:center; gap:16px; padding:72px 24px 32px; overflow-y:auto; }
 .nav-links.open li a { font-size:20px; color:var(--navy); font-weight:500; }
 .nav-links.open .nav-portal-btn { font-size:18px !important; background:var(--teal); border-radius:6px; padding:12px 28px !important; }
 .nav-links.open .nav-cta-btn { font-size:18px !important; background:var(--navy); border-radius:6px; padding:12px 28px !important; }
@@ -824,10 +871,10 @@ footer { background:var(--navy); color:rgba(255,255,255,0.55); border-top:1px so
 .reviews-platforms { grid-template-columns:1fr; }
 .faq-layout { grid-template-columns:1fr; }
 .faq-sidebar { position:static; }
-.nav-links.open { display:flex; flex-direction:column; position:fixed; inset:0; background:#fff; z-index:200; align-items:center; justify-content:center; gap:28px; padding:32px; }
-.nav-links.open li a { font-size:20px; color:var(--navy); font-weight:500; }
-.nav-links.open .nav-portal-btn { font-size:18px !important; background:var(--teal); border-radius:6px; padding:12px 28px !important; }
-.nav-links.open .nav-cta-btn { font-size:18px !important; background:var(--navy); border-radius:6px; padding:12px 28px !important; }
+.nav-links.open { display:flex; flex-direction:column; position:fixed; inset:0; background:#fff; z-index:200; align-items:center; justify-content:center; gap:16px; padding:72px 24px 32px; overflow-y:auto; }
+.nav-links.open li a { font-size:18px; color:var(--navy); font-weight:500; }
+.nav-links.open .nav-portal-btn { font-size:16px !important; background:var(--teal); border-radius:6px; padding:12px 28px !important; }
+.nav-links.open .nav-cta-btn { font-size:16px !important; background:var(--navy); border-radius:6px; padding:12px 28px !important; }
 .topbar { font-size:14px; padding:10px 16px; }
 }
 @media(max-width:700px){
@@ -900,12 +947,13 @@ body { padding-bottom:72px; }
         <li><a href="/team.html">Team</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="/blog.html">Blog</a></li>
+        <li><a href="/videos/">Videos</a></li>
         <li><a href="/documents-needed/">Documents</a></li>
         <li><a href="/tax-extension/">Extension</a></li>
         <li><a href="https://rptaxservice.taxdome.com/login" target="_blank" rel="noopener" class="nav-portal-btn">Client Portal</a></li>
         <li><a href="#contact" class="nav-cta-btn">Book A Discovery Call</a></li>
       </ul>
-      <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+      <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">☰</button>
     </div>
   </div>
 </nav>
@@ -1879,6 +1927,54 @@ body { padding-bottom:72px; }
   </div>
 </section>
 
+<!-- VIDEOS
+     Uploads playlist for @RPTaxServices. Channel ID UCnsTQ9GfOEu6VE3ptqx0_Fg;
+     the uploads playlist is that ID with UC replaced by UU. YouTube adds new
+     weekly videos and daily Shorts to this playlist, so the embed stays current. -->
+<section class="videos-section" id="videos" aria-labelledby="videos-heading">
+  <div class="container">
+    <div class="videos-layout">
+      <div class="videos-copy">
+        <div class="section-tag">YouTube</div>
+        <h2 class="section-title" id="videos-heading">Tax videos from RP Tax Service.</h2>
+        <p class="section-body">Weekly long-form videos and daily Shorts from <a href="https://www.youtube.com/@RPTaxServices" target="_blank" rel="noopener noreferrer">@RPTaxServices</a>. New uploads appear here on their own.</p>
+        <div class="videos-actions">
+          <a class="btn-teal" href="https://www.youtube.com/@RPTaxServices?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe on YouTube</a>
+          <a class="btn-outline-navy" href="/videos/">All videos</a>
+        </div>
+        <p class="videos-note">These videos are general educational information, not tax advice.</p>
+      </div>
+      <div class="yt-wrap" data-yt-playlist>
+        <iframe
+          title="RP Tax Services on YouTube: weekly tax videos and daily Shorts"
+          data-src="https://www.youtube-nocookie.com/embed/videoseries?list=UUnsTQ9GfOEu6VE3ptqx0_Fg"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <button type="button" class="yt-poster" aria-label="Play RP Tax Services videos on YouTube">
+          <span class="yt-play" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" focusable="false"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+          <strong>Play the latest videos</strong>
+          <span>@RPTaxServices</span>
+        </button>
+      </div>
+      <noscript>
+        <div class="yt-wrap">
+          <iframe
+            title="RP Tax Services on YouTube: weekly tax videos and daily Shorts"
+            src="https://www.youtube-nocookie.com/embed/videoseries?list=UUnsTQ9GfOEu6VE3ptqx0_Fg"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      </noscript>
+    </div>
+  </div>
+</section>
+
 <!-- FAQ -->
 <!-- FIX 2: Expanded to 8 questions — EA definition, Hawaii GET, and prep vs planning added first -->
 <section class="faq-section" id="faq">
@@ -2089,6 +2185,7 @@ body { padding-bottom:72px; }
   <div class="container">
     <p style="font-size:12px;line-height:1.6;color:rgba(255,255,255,0.45);max-width:880px;margin-bottom:20px;">The strategies, examples, and figures on this site are for general educational purposes only and do not constitute tax, legal, or financial advice. Results vary based on individual facts and circumstances, and no specific outcome or savings is guaranteed. Please consult RP Tax Service directly for advice tailored to your situation.</p>
     <p>© 2026 RP Tax Service · All rights reserved. &nbsp;<span style="color:rgba(255,255,255,0.28);font-size:11px;">· Powered by Poke and Palusami </span></p>
+    <p style="margin-top:10px;font-size:14px;"><a href="https://www.youtube.com/@RPTaxServices?sub_confirmation=1" target="_blank" rel="noopener noreferrer" style="color:#6DBDCC;">Subscribe on YouTube</a> &nbsp;·&nbsp; <a href="/videos/" style="color:#6DBDCC;">Tax videos</a></p>
     <p style="font-size:11px;color:rgba(255,255,255,0.3);margin-top:8px;">Honolulu tax preparer · Personal &amp; business tax returns · IRS Enrolled Agent · Hawaii GET · 930 McCully Street, Suite 203, Honolulu, HI 96826</p>
     <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:24px;">
       <img src="/irs-ea.jpg" alt="IRS Enrolled Agent" style="height:60px;width:auto;object-fit:contain;background:#fff;border-radius:6px;padding:4px;">
@@ -2164,13 +2261,17 @@ window.addEventListener('scroll', () => {
 const ham = document.getElementById('hamburger');
 const navLinks = document.getElementById('nav-links');
 ham.addEventListener('click', () => {
-  navLinks.classList.toggle('open');
-  ham.textContent = navLinks.classList.contains('open') ? '' : '☰';
+  const open = navLinks.classList.toggle('open');
+  ham.textContent = open ? '✕' : '☰';
+  ham.setAttribute('aria-expanded', open ? 'true' : 'false');
+  ham.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
 });
 navLinks.querySelectorAll('a').forEach(link => {
   link.addEventListener('click', () => {
     navLinks.classList.remove('open');
     ham.textContent = '☰';
+    ham.setAttribute('aria-expanded', 'false');
+    ham.setAttribute('aria-label', 'Menu');
   });
 });
 
@@ -2621,6 +2722,35 @@ document.addEventListener('click', function(e) {
     panel.classList.remove('open');
   }
 });
+</script>
+<script>
+(function () {
+  var players = document.querySelectorAll('[data-yt-playlist]');
+  if (!players.length) return;
+  function activate(el) {
+    if (el.classList.contains('is-loaded')) return;
+    var frame = el.querySelector('iframe[data-src]');
+    if (!frame) return;
+    frame.src = frame.getAttribute('data-src');
+    el.classList.add('is-loaded');
+  }
+  players.forEach(function (el) {
+    var poster = el.querySelector('.yt-poster');
+    if (poster) poster.addEventListener('click', function () { activate(el); });
+  });
+  if (!('IntersectionObserver' in window)) {
+    players.forEach(activate);
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      activate(entry.target);
+      io.unobserve(entry.target);
+    });
+  }, { rootMargin: '240px 0px' });
+  players.forEach(function (el) { io.observe(el); });
+})();
 </script>
 
 </body>
